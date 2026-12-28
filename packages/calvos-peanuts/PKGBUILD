@@ -7,7 +7,7 @@ pkgname=calvos-peanuts
 pkgver=0.1.0
 # 5: el lanzador pasa por PYTHONPATH la venv ~/Peanuts/venv (PyQt6) para que el AppRun
 #    abra la ventana Qt del selector (sin ello cae a zenity).
-pkgrel=5
+pkgrel=6
 pkgdesc="Peanuts Native (Switch nativo aarch64): AppImage, lanzador y entorno de escritorio"
 arch=('aarch64')
 url="https://github.com/igawa6/peanuts-native"

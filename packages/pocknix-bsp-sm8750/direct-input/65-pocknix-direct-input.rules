@@ -1,0 +1,2 @@
+# BTN_BACK would earn ID_INPUT_MOUSE and let the stick move the cursor.
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{phys}=="rsinput-gamepad/input0", TEST=="/etc/modprobe.d/pocknix-direct-input.conf", ENV{ID_INPUT_JOYSTICK}="1", ENV{ID_INPUT_MOUSE}="", ENV{LIBINPUT_IGNORE_DEVICE}="1"

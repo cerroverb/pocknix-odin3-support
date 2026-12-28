@@ -24,7 +24,8 @@ fi
 # En la Odin inputplumber captura el mando fisico: SDL debe usar su Xbox virtual. La sesion
 # ya lo trae por /etc/environment.d; esto cubre lanzamientos fuera de sesion. Si Steam ya
 # fijo su propia lista (modo juego), se respeta tal cual.
-if [ -z "${SDL_GAMECONTROLLER_IGNORE_DEVICES:-}" ]; then
+# Vacia a proposito en el modo directo (pocknix-direct-input).
+if [ -z "${SDL_GAMECONTROLLER_IGNORE_DEVICES+x}" ]; then
     export SDL_GAMECONTROLLER_IGNORE_DEVICES=0x2020/0x3001
 fi
 

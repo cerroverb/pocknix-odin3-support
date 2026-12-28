@@ -42,6 +42,9 @@ case "${1:-}" in
 esac
 [ -n "${KIND}" ] || exit 0
 
+# Direct mode (pocknix-direct-input) masks InputPlumber, so no composite will ever appear.
+[ "$(systemctl is-enabled inputplumber.service 2>/dev/null)" = masked ] && exit 0
+
 # Composites appear a moment after the bus name does (udev enumeration), so ordering behind
 # inputplumber.service is not enough to find one.
 i=0

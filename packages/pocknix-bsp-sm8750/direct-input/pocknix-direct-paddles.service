@@ -1,0 +1,11 @@
+[Unit]
+Description=Back paddles as back buttons while Steam Input is on for the game
+ConditionPathExists=/etc/modprobe.d/pocknix-direct-input.conf
+
+[Service]
+ExecStart=/usr/local/bin/rsinput-paddles
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

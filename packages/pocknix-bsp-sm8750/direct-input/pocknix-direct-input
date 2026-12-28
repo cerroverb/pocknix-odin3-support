@@ -1,0 +1,37 @@
+#!/bin/sh
+# pocknix-direct-input — games and Steam read the rsinput gamepad itself, InputPlumber stays masked.
+# A change takes effect at the next boot, when rsinput loads with its options.
+set -eu
+
+ROOT="${POCKNIX_DIRECT_INPUT_ROOT:-}"
+# Also the switch the udev rule and the services test for.
+OPTIONS="${ROOT}/etc/modprobe.d/pocknix-direct-input.conf"
+# Sorts after 10-calvos-gamepad.conf, which hides this gamepad from SDL.
+SDL_ENV="${ROOT}/etc/environment.d/11-pocknix-direct-input.conf"
+PARAMS="${ROOT}/sys/module/rsinput/parameters"
+
+state() { if [ -e "${OPTIONS}" ]; then echo on; else echo off; fi; }
+
+case "${1:-status}" in
+  status)
+    state ;;
+  on)
+    for option in xbox_face_codes forward_paddles qam_chord motion_sensors xbox_elite; do
+      [ -e "${PARAMS}/${option}" ] || {
+        echo "pocknix-direct-input: this kernel's rsinput has no ${option} option" >&2
+        exit 1
+      }
+    done
+    systemctl mask inputplumber.service
+    mkdir -p "${SDL_ENV%/*}" "${OPTIONS%/*}"
+    echo 'SDL_GAMECONTROLLER_IGNORE_DEVICES=' > "${SDL_ENV}"
+    echo 'options rsinput xbox_face_codes=1 forward_paddles=1 qam_chord=1 motion_sensors=1 xbox_elite=1' > "${OPTIONS}"
+    echo "on, reboot to use it" ;;
+  off)
+    rm -f "${OPTIONS}" "${SDL_ENV}"
+    systemctl unmask inputplumber.service
+    echo "off, reboot to use it" ;;
+  *)
+    echo "usage: pocknix-direct-input status|on|off" >&2
+    exit 2 ;;
+esac
